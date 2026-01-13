@@ -17,7 +17,7 @@ import pymongo
 from networksecurity.exception.exception import NetworkSecurityException
 from networksecurity.logging.logger import logging
 
-class NetworkDataExtract():
+class NetworkDataExtract(): #ETL
     def __init__(self):
         try:
             pass
@@ -28,7 +28,7 @@ class NetworkDataExtract():
         try:
             data=pd.read_csv(file_path)
             data.reset_index(drop=True,inplace=True)
-            records=list(json.loads(data.T.to_json()).values())
+            records=list(json.loads(data.T.to_json()).values()) #For transforming to 'json' format
             return records
         except Exception as e:
             raise NetworkSecurityException(e,sys)
